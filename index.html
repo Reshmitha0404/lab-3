@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+    <header class="page-header">
+        <img src="logo.png" alt="Event Logo" class="logo">
+        <h1>Community Event Registration</h1>
+        <p>Fill out the form below to reserve your spot at the event.</p>
+    </header>
+
+    <main>
+        <form class="event-form">
+            
+            <!-- Personal Details Section -->
+            <section class="form-section">
+                <h2 class="section-title">Personal Details</h2>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="name">Full Name<span class="required">*</span></label>
+                        <input type="text" id="name" required placeholder="Your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address<span class="required">*</span></label>
+                        <input type="email" id="email" required placeholder="name@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Optional">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age Group</label>
+                        <select id="age">
+                            <option value="">Select age group</option>
+                            <option>Under 18</option>
+                            <option>18–25</option>
+                            <option>26–40</option>
+                            <option>41–60</option>
+                            <option>60+</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Event Preferences -->
+            <section class="form-section">
+                <h2 class="section-title">Event Preferences</h2>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="event-type">Event Type<span class="required">*</span></label>
+                        <select id="event-type" required>
+                            <option value="">Choose an event</option>
+                            <option>Workshop</option>
+                            <option>Cultural Program</option>
+                            <option>Sports Activity</option>
+                            <option>Volunteer Meet</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="slot">Preferred Time</label>
+                        <select id="slot">
+                            <option value="">Any time</option>
+                            <option>Morning (9–11 AM)</option>
+                            <option>Afternoon (2–4 PM)</option>
+                            <option>Evening (5–7 PM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group check-group">
+                    <span>Areas of Interest:</span>
+                    <div class="options">
+                        <label><input type="checkbox"><span>Music</span></label>
+                        <label><input type="checkbox"><span>Dance</span></label>
+                        <label><input type="checkbox"><span>Sports</span></label>
+                        <label><input type="checkbox"><span>Volunteering</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Additional Notes</label>
+                    <textarea id="notes" rows="3" placeholder="Any comments or preferences..."></textarea>
+                </div>
+            </section>
+
+            <!-- Submit Section -->
+            <section class="form-section">
+                <label class="checkbox-row">
+                    <input type="checkbox" required>
+                    <span>I agree to receive event updates via email.</span>
+                </label>
+
+                <div class="button-row">
+                    <button type="submit" class="btn primary">Submit</button>
+                    <button type="reset" class="btn secondary">Reset</button>
+                </div>
+            </section>
+
+        </form>
+    </main>
+</div>
+
+</body>
+</html>

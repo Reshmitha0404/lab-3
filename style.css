@@ -1,0 +1,305 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------------- BASE ---------------- */
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: radial-gradient(circle at top, #ffe4f3 0, #e0f2fe 35%, #f1f5f9 80%);
+    color: #1f2933;
+}
+
+/* Wrapper */
+.page-wrapper {
+    max-width: 850px;
+    margin: 2rem auto;
+    padding: 0 1rem 2rem;
+}
+
+/* ---------------- HEADER ---------------- */
+.page-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Small colorful logo */
+.logo {
+    width: 40px;           /* small size */
+    height: auto;
+    display: block;
+    margin: 0 auto 0.4rem;
+}
+
+/* Title with underline gradient */
+.page-header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #111827;
+    position: relative;
+    display: inline-block;
+}
+
+.page-header h1::after {
+    content: "";
+    display: block;
+    height: 3px;
+    width: 60%;
+    margin: 0.35rem auto 0;
+    background: linear-gradient(90deg, #ec4899, #f97316, #22c55e, #3b82f6);
+    border-radius: 999px;
+}
+
+.page-header p {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+/* ---------------- FORM CONTAINER ---------------- */
+.event-form {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 1.4rem 1.6rem 1.6rem;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    border: 2px solid rgba(236, 72, 153, 0.18);
+}
+
+/* Sections */
+.form-section {
+    padding-top: 0.6rem;
+    border-top: 1px dashed #e5e7eb;
+}
+
+.form-section:first-of-type {
+    border-top: none;
+}
+
+/* Section title with color bar */
+.section-title {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+    color: #111827;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.section-title::before {
+    content: "";
+    width: 6px;
+    height: 1.2rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #6366f1, #ec4899);
+}
+
+/* ---------------- GRID LAYOUT ---------------- */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1.2rem;
+}
+
+/* ---------------- FORM FIELDS ---------------- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.required {
+    color: #dc2626;
+}
+
+/* Inputs, selects, textarea */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    border-radius: 0.7rem;
+    border: 1.8px solid #cbd5f5;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.85rem;
+    font-family: inherit;
+    background: #f9fafb;
+    color: #111827;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.1s ease;
+}
+
+/* Placeholder color */
+input::placeholder,
+textarea::placeholder {
+    color: #9ca3af;
+    font-size: 0.8rem;
+}
+
+/* Focus effect – colourful glow */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.45);
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Required + invalid subtle border color */
+input:required:invalid,
+select:required:invalid {
+    border-color: #fecaca;
+}
+
+/* ---------------- CHECKBOX GROUP ---------------- */
+.check-group span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.3rem;
+}
+
+/* colorful pill-like check options */
+.options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    border: 1px solid transparent;
+    background: #eef2ff;
+    color: #4338ca;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+/* checkbox input */
+.options input[type="checkbox"] {
+    accent-color: #f97316; /* orange checkbox color */
+}
+
+/* when checked, color change using sibling selector */
+.options input[type="checkbox"]:checked + span {
+    color: #ffffff;
+    font-weight: 600;
+    background: linear-gradient(120deg, #ec4899, #f97316);
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+}
+
+/* hover on label */
+.options label:hover {
+    transform: translateY(-1px);
+    background: #e0e7ff;
+}
+
+/* ---------------- CONSENT CHECKBOX ---------------- */
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: #374151;
+    margin-top: 0.4rem;
+}
+
+.checkbox-row input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #22c55e; /* green checkbox */
+}
+
+/* ---------------- BUTTONS ---------------- */
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+}
+
+.btn {
+    border: none;
+    border-radius: 999px;
+    padding: 0.45rem 1.3rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* Primary: colourful gradient */
+.btn.primary {
+    background: linear-gradient(90deg, #e53108, #f97316, #f6fa06, #8cf63b);
+    background-size: 200% 100%;
+    color: #f9fafb;
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+}
+
+.btn.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(236, 72, 153, 0.55);
+    background-position: 100% 0;
+}
+
+/* Secondary: soft pastel */
+.btn.secondary {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.btn.secondary:hover {
+    background: #d4d4d8;
+    box-shadow: 0 4px 12px rgba(148, 163, 184, 0.6);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .event-form {
+        padding: 1.1rem 1.2rem 1.3rem;
+    }
+
+    .page-wrapper {
+        margin-top: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .button-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
